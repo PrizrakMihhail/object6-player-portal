@@ -25,8 +25,11 @@ const errors = {
 const registrationStatuses = {
   pending: 'На рассмотрении',
   approved: 'Одобрена',
+  confirmed: 'Подтверждена',
   rejected: 'Отклонена'
 };
+
+const playerRoles = { player: 'Игрок', npc: 'NPC', gm: 'Мастер' };
 
 let token = null;
 let currentPlayer = null;
@@ -69,8 +72,9 @@ function setSession(nextToken, player = null) {
   for (const field of fields) {
     const key = field.dataset.profile;
     const value = player?.[key];
-    field.textContent = key === 'reg_status' && Object.hasOwn(registrationStatuses, value)
-      ? registrationStatuses[value] : value || '—';
+    if (key === 'reg_status') field.textContent = registrationStatuses[value] || '—';
+    else if (key === 'role') field.textContent = playerRoles[value] || '—';
+    else field.textContent = value || '—';
   }
 }
 
