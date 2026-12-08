@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="object-factions.css">
   <script type="module" src="shared/network-signal.js"></script>
-  <script type="module" src="object-factions.js"></script>
+  <script type="module" src="shared/card-dialog.js"></script>
 </head>
 <body>
   <header class="portal-header">
@@ -25,7 +25,7 @@
       <h1 id="history-page-title">Бывшие фракции</h1>
     </header>
     <section class="faction-grid" aria-labelledby="history-page-title">
-      <button class="faction-card portal-panel" type="button" data-faction="pharma" aria-haspopup="dialog">
+      <button class="faction-card portal-panel" type="button" data-dialog-trigger="pharma" aria-haspopup="dialog">
         <img src="assets/factions/pharma.webp" alt="" width="480" height="480">
         <span class="faction-card-copy">
           <strong>ФармаСерпентика</strong>
@@ -33,7 +33,7 @@
         </span>
         <span class="faction-arrow" aria-hidden="true">↗</span>
       </button>
-      <button class="faction-card portal-panel" type="button" data-faction="highlanders" aria-haspopup="dialog">
+      <button class="faction-card portal-panel" type="button" data-dialog-trigger="highlanders" aria-haspopup="dialog">
         <img src="assets/factions/highlanders.webp" alt="" width="480" height="480">
         <span class="faction-card-copy">
           <strong>Шотландские горцы</strong>
@@ -41,7 +41,7 @@
         </span>
         <span class="faction-arrow" aria-hidden="true">↗</span>
       </button>
-      <button class="faction-card portal-panel" type="button" data-faction="gendarmerie" aria-haspopup="dialog">
+      <button class="faction-card portal-panel" type="button" data-dialog-trigger="gendarmerie" aria-haspopup="dialog">
         <img src="assets/factions/gendarmerie.webp" alt="" width="480" height="480">
         <span class="faction-card-copy">
           <strong>Жандармерия</strong>
@@ -49,7 +49,7 @@
         </span>
         <span class="faction-arrow" aria-hidden="true">↗</span>
       </button>
-      <button class="faction-card portal-panel" type="button" data-faction="technovikings" aria-haspopup="dialog">
+      <button class="faction-card portal-panel" type="button" data-dialog-trigger="technovikings" aria-haspopup="dialog">
         <img src="assets/factions/technovikings.webp" alt="" width="480" height="480">
         <span class="faction-card-copy">
           <strong>Отряд техновикингов</strong>

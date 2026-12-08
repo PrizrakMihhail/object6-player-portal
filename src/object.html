@@ -7,10 +7,12 @@
   <title>Об Объекте — Объект №6</title>
   <link rel="stylesheet" href="shared/shard.css">
   <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="object-factions.css">
   <link rel="stylesheet" href="object.css">
   <link rel="stylesheet" href="shared/olegus-terminal.css">
   <script type="module" src="shared/network-signal.js"></script>
   <script type="module" src="object-tabs.js"></script>
+  <script type="module" src="shared/card-dialog.js"></script>
   <script type="module" src="olegus-connection.js"></script>
 </head>
 <body>
@@ -62,14 +64,158 @@
         <h2 id="mechanics-notice-title">Основные механики</h2>
         <p>Здесь перечислены только основные механики, с которыми игроки встретятся на Объекте. На игре могут быть и дополнительные механики, с которыми можно будет познакомиться только в процессе.</p>
       </aside>
-      <ul class="object-blocks" aria-label="Основные игровые механики">
-        <li class="portal-panel content-panel"><h3>Вылазки и столкновения</h3><p>Отряды выходят в Зону за находками. Столкновения со страйкбольными приводами проходят в выделенной игровой зоне.</p></li>
-        <li class="portal-panel content-panel"><h3>Медицина</h3><p>Игровые ранения и болезни влияют на состояние персонажа. В медблоке можно получить помощь и узнать о последствиях заражения.</p></li>
-        <li class="portal-panel content-panel"><h3>Ресурсы и обмен</h3><p>Найденные припасы и детали можно обменять или использовать в заданиях и для поддержания систем Узла.</p></li>
-        <li class="portal-panel content-panel"><h3>Исследования и головоломки</h3><p>Игроки собирают сведения в документах и терминалах, изучают находки и решают игровые задачи.</p></li>
-      </ul>
+      <div class="faction-grid mechanics-grid" role="group" aria-labelledby="mechanics-notice-title">
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-safe-zone" aria-haspopup="dialog">
+          <img src="assets/mechanics/safe-zone.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>Безопасная зона</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-shooting-zone" aria-haspopup="dialog">
+          <img src="assets/mechanics/shooting-zone.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>Стрелковая зона</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-checkpoint" aria-haspopup="dialog">
+          <img src="assets/mechanics/checkpoint.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>КПП</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-network" aria-haspopup="dialog">
+          <img src="assets/mechanics/network.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>Сеть</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-decks" aria-haspopup="dialog">
+          <img src="assets/mechanics/decks.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>Деки</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-medbay" aria-haspopup="dialog">
+          <img src="assets/mechanics/medbay.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>Медотсек</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="faction-card portal-panel" type="button" data-dialog-trigger="mechanic-monsters" aria-haspopup="dialog">
+          <img src="assets/mechanics/monsters.webp" alt="" width="960" height="640" loading="lazy">
+          <span class="faction-card-copy"><strong>Монстры</strong></span>
+          <span class="faction-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
     </section>
   </main>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-safe-zone" aria-labelledby="mechanic-safe-zone-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-safe-zone-title">Безопасная зона</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/safe-zone.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>На территории Объекта №6 множество опасностей, однако на самом верхнем уровне расположился Узел Фрисити. Узел - отдалённая пародия на то, что в далёком прошлом люди называли "городами". Здесь можно передохнуть между вылазками в Запретную Зону, поторговать, перекусить в баре.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-shooting-zone" aria-labelledby="mechanic-shooting-zone-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-shooting-zone-title">Стрелковая зона</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/shooting-zone.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>В глубине коридоров Объекта №6 всё ещё скрыто множество тайн и артефактов из времён Прошлой Человеческой Цивилизации. Однако опасностей там не меньше и одна из таких опасностей - едкий воздух, не дающий находиться на территории Запретной Зоны длительное время.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-checkpoint" aria-labelledby="mechanic-checkpoint-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-checkpoint-title">КПП</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/checkpoint.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>Система контроля входящих и выходящих из Запретной Зоны. КПП служит шлюзом между Фрисити и Запретной Зоной. Здесь вы отмечаетесь, когда входите/выходите во Фрисити и Запретную Зону, а также здесь хранится ваше оружие, пока вы отдыхаете между вылазками.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-network" aria-labelledby="mechanic-network-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-network-title">Сеть</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/network.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>То что вы видите сейчас - удалённый осколок Сети, служащий точкой доступа к Объекту №6. Непосредственно на игре вы сможете найти несколько терминалов, соединенных с другими частями Сети. Через такие терминалы вы сможете как получать новую информацию, так и взаимодействовать с некоторыми игровыми объектами.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-decks" aria-labelledby="mechanic-decks-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-decks-title">Деки</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/decks.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>В Запретной Зоне всё ещё множество неизученного. Иногда для изучения разных вещей может понадобится мобильный сканер, или устройство, способное взломать электронный замок. Такие устройства принято называть деками и из-за того, насколько они всё ещё редки, доступ к ним есть только у тех, кто может оправдать это необходимостью, или деньгами. Обратитесь в Оружейную или к РНД, возможно за последние полгода они сумели собрать новые виды дек.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-medbay" aria-labelledby="mechanic-medbay-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-medbay-title">Медотсек</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/medbay.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>Ходили по Запретной Зоне так долго, что хватанули кровавые лёгкие, или того-хуже, вас покусал Гнилец? Советуем немедленно обратиться в медотсек - здесь лучшие специалисты вас обследуют и назначат подходящее лечение.</p>
+          <p>Если вы абсолютно здоровы, то время от времени имеет смысл всё ещё заходить в медотсек - врачам и учёным бывают нужны различные реагенты, найти которые можно всё ещё только в Запретной Зоне.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="faction-file mechanic-dossier" id="mechanic-monsters" aria-labelledby="mechanic-monsters-title">
+    <header class="faction-file-header">
+      <h2 id="mechanic-monsters-title">Монстры</h2>
+      <form method="dialog">
+        <button class="portal-button" type="submit" autofocus>Закрыть</button>
+      </form>
+    </header>
+    <div class="faction-sheet">
+      <div class="faction-sheet-heading">
+        <img src="assets/mechanics/monsters.webp" alt="Фото с игры" width="960" height="640" loading="lazy">
+        <div>
+          <p>Никто до конца не понимает, откуда они продолжают появляться в стенах Объекта №6. Мутанты, механизированные люди, существа, не похожие ни на одно, ни на другое. Несколько лет учёные медотсека изучают их, находя способы более эффективного их уничтожения, или полезного использования их частей. Как правило, особо опасные монстры не могут самовольно зайти на территорию Фрисити, однако исключения всё таки бывали...</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <dialog class="olegus-terminal" aria-labelledby="olegus-terminal-title">
     <header><h2 id="olegus-terminal-title">Терминал связи с Олегусом</h2></header>
     <ol class="olegus-log" role="log" aria-label="Журнал соединения"></ol>
